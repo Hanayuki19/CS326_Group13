@@ -40,7 +40,7 @@ Clone the repository
 - "npm install"
 - "npm install bcrypt"
   Configure Environment Variables
-- Follow instruction from .env.example file and make sure MONGO_URI, SESSION_SECRET, Admin_password, and Student_password are configured
+- Follow instruction from .env.example file and make sure MONGODB_URI, SESSION_SECRET, Admin_password, and Student_password are configured
 - "touch .env"
 - Open the .env file and configs using instruction from .env.example
 
@@ -57,6 +57,13 @@ Open your browser and go to "http://localhost:3000/health"
 
 - To fill in our sample, first, create ".env" file with the directory "./CS326_Group13/.env".
 - Inside the file, add values for MONGODB_URI, SESSION_SECRET, Admin_password, Student_password. Check our .env.example file for more details.
+- The application requires all four values to be setup to use it, missing at least one of those will not allow the application to run.
+- MONGODB_URI: environment variable about MongoDB connection string
+- SESSION_SECRET:
+- Admin_password: Password for admin account
+- Student_password: Password for student account
+Note: Our seed only accepts one admin and one student account at the start.
+
   Here is an example of .env:
 
 ```text
@@ -74,7 +81,7 @@ Student_password = "1234"
 ## Running Jest test
 
 - "npm test" (start the test)
-- You should see 4 different tests and 39 test cases with all "passed" status
+- You should see 4 different tests and 40 test cases with all "passed" status
 
 ## System Diagram
 
