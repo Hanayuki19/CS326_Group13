@@ -75,8 +75,8 @@ Student_password = "1234"
 
 - Then, "npm run seed" to insert our sample of accounts
 - There are only two main accounts with different roles.
--  To login as a student, we have "Username: remi, Password: 1234"
--  To login as an admin, we have "Username: Administrator, Password: 1234"
+- To login as a student, we have "Username: remi, Password: 1234"
+- To login as an admin, we have "Username: Administrator, Password: 1234"
 
 ## Running Jest test
 
@@ -121,17 +121,18 @@ Student_password = "1234"
 |                                    |       | - Checks req.user on protected     |
 +------------------------------------+       |   routes; redirects or sends 401   |
            |                                +------------------------------------+
-           | Public routes                             | If logged in
-           v                                           v
-+------------------------------------+         +------------------------------------+            
-|         Controllers Layer          |         |        EJS and partials            |            
-|  - Calls services                  | ------->| - Generate pages, links,           |            
-|  - Renders EJS / partials          | renders |   login/register, and              |            
-|  - Start/end sessions cookies      |         |                                    |            
-|  created                           |         |   other functions for              |            
-+------------------------------------+         |   web rendering.                   |            
-           |                 ^                 +------------------------------------+            
-           |                 |                                                                   
+           | Public routes         If logged in | 
+           |                 |------------------|
+           v                 v
++------------------------------------+         +------------------------------------+
+|         Controllers Layer          |         |        EJS and partials            |
+|  - Calls services                  | ------->| - Generate pages, links,           |
+|  - Renders EJS / partials          | renders |   login/register, and              |
+|  - Start/end sessions cookies      |         |                                    |
+|  created                           |         |   other functions for              |
++------------------------------------+         |   web rendering.                   |
+           |                 ^                 +------------------------------------+
+           |                 |                                                       
            v                 |
 +------------------------------------+
 |                DTOs                |
@@ -257,15 +258,16 @@ Submitting
 **Tailwind utility classes in the markup instead of a stylesheet (Mahish Mistry).** For the restyle I put Tailwind utility classes directly on the elements in every view, and the same class strings in `app.js` and `reviews.js` for the rows they build on the client. The credible alternative was to keep a hand-written `public/style.css` (or Tailwind `@apply` component classes like `.btn` and `.row`) and give elements short class names. I shipped the utility version because the same student row is now produced in three places in this app: server-rendered in `students.ejs`, built by `app.js` after an add, and returned as the `student_row.ejs` partial after an HTMX request. With utilities, each of those carries its own complete styling, so a row looks identical whichever path made it, and the `sm:flex-row` breakpoint that stacks rows at 375 px and lines them up at 1280 px lives on the element it affects. The stylesheet alternative would have cost us a fourth place to keep in sync: a class name typo in `app.js` or `student_row.ejs` would silently produce an unstyled row, the responsive layout would need hand-written media queries, and every teammate touching a view would have to know which rules in `style.css` applied to it.
 
 ## Design Decisions (Sprint 4)
-**Using Password Hashing for login/signup and initialize secrets in .env (Minh Le)**. I followed the instruction from Sprint 4 to add password hashing to login/signup layer with bcrypt instead of comparing stored plaintext passwords in MongoDB. I also moved some of the hard-coded configuration like MONGODB_URI, session secret, and seed passwords from server.js and seed.js into environment variables .env, also requiring those to be initialized in .env before allowing the application to run. I then added password hashing to Long's seed.js to respect my decision of using Password Hashing in all layers. One credible alternative is to provide shared configurations defaults through environment variables .env.
+
+**Using Password Hashing for login/signup and initialize secrets in .env (Minh Le)**. I followed the instruction from Sprint 4 to add password hashing to login/signup layer with bcrypt instead of comparing stored plaintext passwords in MongoDB. I also moved some of the hard-coded configuration like MONGO_URI, session secret, and seed passwords from server.js and seed.js into environment variables .env, also requiring those to be initialized in .env before allowing the application to run. I then added password hashing to Long's seed.js to respect my decision of using Password Hashing in all layers. One credible alternative is to provide shared configurations defaults through environment variables .env.
 One advantages of this approach is that it making fresh clone from Git faster to run and initialize. However, it's a nightmare from a security standpoint because "attacker" can just try those defaults and login into other server as a admin (and making tweaks that the admins didn't want) if we were to deploy this in production.
 For my shipped version, the hashed password being used in the auth layer and seed.js with secrets created in .env making sure that none of the security problems should exists, given that the new admin that clone and use this app configure their custom database, port, password, and admin or student seed password creation correctly. Also, the hashed password means that other people who obtain database record can't just try to login as other users on their behalf, which is great.
-
+  
 **Building tests for service layer (Long Tran)**. I followed my friends' code logic to change and built tests to check if they satisfy our expectations. One alternative that I can do is to build tests for the controller. Technically, controller controls all services, meaning that testing this layer give a broader coverage. However, this approach is not a good idea in our case, since controller layer also connects to the HTMX, which we cannot fully test by jest (we need to include curl and testing on the browser as well). Another drawback is that each of our controller file contains imports from many files in repositories files (more that 2 services files). Hence, the time-cost for building every edge case is really high. Thus, I decided to build tests for service layer, which can only cover the service layer and repository layer, but the tests are easily comprehensive. For these tests, I mocked the repository, even a part of services, to control the resource that the services use and check if the status is appropriate based on our expectations.
 
 **Using server-side sessions instead of tokens (Chloe Le)** I followed the unit's session setup (`express-session` and `connect-mongo`) without weighing other options at the time. The credible alternative was tokens (JWTs), which store a user's ID and role inside a signed browser token so the server skips a database check on each request. Sessions are the better fit for our app. Logging out deletes the session from MongoDB right away which cuts off access across every open tab. Checking the database on each request allows role changes and deleted accounts to take effect immediately while logins still survive server restarts. Tokens would have saved that lookup, but at the cost that a token stays valid until it expires. So, logging out or demoting an admin would not revoke access right away. Fixing that would require token refreshes or a list of blocked tokens in MongoDB, which adds more parts to test and maintain and brings back the database that lookup tokens were meant to avoid.
 
-
+  
 ## Accessibility (Sprint 4)
 
 **What changed.** Every page can now be used with the keyboard alone and read with a screen reader.
