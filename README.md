@@ -75,8 +75,8 @@ Student_password = "1234"
 
 - Then, "npm run seed" to insert our sample of accounts
 - There are only two main accounts with different roles.
-  To login as a student, we have "Username: remi, Password: 1234"
-  To login as an admin, we have "Username: Administrator, Password: 1234"
+- To login as a student, we have "Username: remi, Password: 1234"
+- To login as an admin, we have "Username: Administrator, Password: 1234"
 
 ## Running Jest test
 
