@@ -62,7 +62,7 @@ Open your browser and go to "http://localhost:3000/health"
 - SESSION_SECRET:
 - Admin_password: Password for admin account
 - Student_password: Password for student account
-Note: Our seed only accepts one admin and one student account at the start.
+Note: Our seed only accepts one admin at the start. The program is not designed to handle when there are more that one admin. There are 16 students in the sample.
 
   Here is an example of .env:
 
@@ -74,7 +74,7 @@ Student_password = "1234"
 ```
 
 - Then, "npm run seed" to insert our sample of accounts
-- There are only two main accounts with different roles.
+- Here are two accounts with different roles.
 - To login as a student, we have "Username: remi, Password: 1234"
 - To login as an admin, we have "Username: Administrator, Password: 1234"
 
@@ -109,7 +109,7 @@ Student_password = "1234"
 | - express-session in server.js     |<----->| - connect-mongo in server.js       |
 |   loads and saves req.session      |       | - Stores sessions in MongoDB       |
 | - middleware/attachUser.js         |       | - Uses the same MONGODB_URI        |
-|   reads session.userId, loads user  |       +------------------------------------+
+|   reads session.userId, loads user |       +------------------------------------+
 |   through authRepository.js, then  |
 |   sets req.user / res.locals.user  |
 +------------------------------------+
@@ -120,7 +120,7 @@ Student_password = "1234"
 | - Maps URL paths to controllers    |------>| - middleware/requireLogin.js       |
 |                                    |       | - Checks req.user on protected     |
 +------------------------------------+       |   routes; redirects or sends 401   |
-           |                                +------------------------------------+
+           |                                 +------------------------------------+
            | Public routes         If logged in | 
            |                 |------------------|
            v                 v
