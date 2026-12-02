@@ -67,7 +67,7 @@ export const updateStudent = async (id, data, currUser) => {
 
   if (
     students.some(
-      (s) => s.name === result.value.name && String(s.id) !== String(id),
+      (s) => s.name === result.value.name && String(s.id) !== String(id)
     )
   ) {
     return Err({ status: 409, message: "Student already exists" });
