@@ -12,12 +12,14 @@ const validateInput = ({ course, rating, comment }) => {
 
 export const getReviews = async () => await getAll();
 
-export const createReview = async (data) => {
+// user is the logged-in account; its username is stored as the author.
+export const createReview = async (data, user) => {
   const result = validateInput(data);
   if (!result.ok) return result;
   // const reviews = await getAll();
   // const id = reviews.length ? Math.max(...reviews.map((r) => r.id)) + 1 : 1;
   // reviews.push(review);
-  const review = await save(result.value);
+  const author = user ? { author: user.Username, authorId: user.id } : {};
+  const review = await save({ ...result.value, ...author });
   return Ok(review);
 };
