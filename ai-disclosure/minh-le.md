@@ -1,10 +1,15 @@
 # AI Disclosure
 
-I used AI to help create a table in the `README.md` file. (Sprint 0)
+## Sprint 0:
 
-I did not use AI for anything on this sprint. (Sprint 1)
+I used AI to help create a table in the `README.md` file.
 
-Sprint 2:
+## Sprint 1:
+
+I did not use AI for anything on this sprint.
+
+## Sprint 2:
+
 I used AI to create a Python script that scrapes UMass requirements on CS Course Offering, grading expectation, Program info, and prerequisites for some of those class. All of those are in CS_info, which will be taken advantage of next sprint but not for Sprint 2. (Level 3)
 
 I showed it my code and the resulting screen on why the code "res.redirect()" wouldn't work. I got an explanation that because my login and password form are in a fetch(), just res.redirect() wouldn't render anything on my end because fetch() wouldn't allow changes, and also I didn't modify the window.location to that exact location just yet in my javascript.
@@ -20,7 +25,8 @@ I receive an answer that I can directly import it like any libraries. I created 
 I Google about the invalid authentication error code, it suggests me to go to this website to learn more: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/401".
 I learned that 401 is the code for Unauthorized, so I use that definition into the mainService layer to return 401 if the Username or Password supplies does not exists or not correct.
 
-Sprint 3:
+## Sprint 3:
+
 I gave it the code I did in the studentService.test.js pointing to my original test of updateStudent, it points out that these two lines are causing problems that making it return false instead of true that I hope.
 
 const test_user = { id: "fake-id2", role: "student" };
@@ -34,3 +40,7 @@ I tried changing the studentService.js to compare between string type so it matc
 I didn't use AI for Sprint 4.
 
 I refer to https://nodejs.org/api/process.html#processexitcode (process exit code to know how to stop my application if expected setting within .env environment is missing: MONGODB_URI, or SESSION_SECRET) and apply that to server.js and seed.js to requires those for the application to run, or else alert MONGODB_URI or SESSION_SECRET secret is missing and therefore not allowing the application to run
+
+## Sprint 5:
+
+I didn't use AI for Sprint 5.
