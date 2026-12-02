@@ -19,6 +19,9 @@ const ReviewSchema = new mongoose.Schema(
     course: { type: String, required: true },
     rating: { type: Number, required: true },
     comment: { type: String, required: true },
+    // Not required: reviews written before authors were recorded have none.
+    author: { type: String },
+    authorId: { type: String },
   },
   { timestamps: true },
 );

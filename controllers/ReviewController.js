@@ -6,7 +6,7 @@ export const list = async (req, res) => {
 };
 
 export const create = async (req, res) => {
-  const result = await reviewService.createReview(req.body);
+  const result = await reviewService.createReview(req.body, req.user);
   if (!result.ok) {
     // htmx routes 4xx bodies into #status (see partials/head.ejs).
     return res.status(result.error.status).send(result.error.message);
