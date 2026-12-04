@@ -120,5 +120,19 @@ export const get_student_by_id = async (id, currUser) => {
 
   const cur = await findById(id);
   if (!cur) return Err({ status: 404, message: "Student not found" });
-  return Ok(toStudentDto(cur));
+
+  // Student and Credentials share the same _id (see authService.register).
+  // A student seeded without an account has no credential: return null
+  // rather than failing, so the profile still renders.
+  const cred = await authRepository.findProfileById(id);
+  const credential = cred
+    ? {
+        Username: cred.Username,
+        FullName: cred.FullName,
+        Major: cred.Major,
+        role: cred.role,
+      }
+    : null;
+
+  return Ok({ student: toStudentDto(cur), credential });
 };
