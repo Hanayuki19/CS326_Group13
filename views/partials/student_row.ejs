@@ -17,6 +17,14 @@
   <span class="entry-display flex-1 text-sm"
     ><strong><%= entry.name %>:</strong> <%= entry.major %></span
   >
+
+  <% if (locals.onProfile && locals.credential) { %>
+    <p>Username: <%= credential.Username %></p>
+    <p>Full Name: <%= credential.FullName %></p>
+    <p>Major: <%= credential.Major %></p>
+    <p>Role: <%= credential.role %></p>
+  <% } %>
+
   <%# data-focus-after: where focus.js sends focus once this button has been
       swapped out of the page. %>
   <button
