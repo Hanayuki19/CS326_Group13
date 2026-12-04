@@ -11,6 +11,7 @@ jest.unstable_mockModule("../repositories/StudentRepository.js", () => ({
 jest.unstable_mockModule("../repositories/authRepository.js", () => ({
   updateById: jest.fn((id, data) => ({ _id: id, FullName: data.name })),
   removeById: jest.fn((id) => ({ _id: id })),
+  findProfileById: jest.fn(),
 }));
 
 const repo = await import("../repositories/StudentRepository.js");
@@ -672,23 +673,30 @@ test("when the student is deleted and there is no such credental with the matchi
 //start of get_student_by_id test
 
 test("get_student_by_id should return true if id exists (only the student assigned to it can see)", async () => {
-  repo.getAll.mockReturnValueOnce([
-    {
-      _id: "fake-id1",
-      name: "abc",
-      major: "CS",
-    },
-  ]);
-  repo.findById.mockReturnValueOnce([
-    {
-      _id: "fake-id1",
-      name: "abc",
-      major: "CS",
-    },
-  ]);
+  repo.findById.mockReturnValueOnce({
+    _id: "fake-id1",
+    name: "abc",
+    major: "CS",
+  });
+  service.findProfileById.mockReturnValueOnce({
+    _id: "fake-id1",
+    Username: "abc123",
+    FullName: "abc",
+    Major: "CS",
+    role: "student",
+  });
   const test_user = { id: "fake-id1", role: "student" };
   const res = await get_student_by_id("fake-id1", test_user);
   expect(res.ok).toBe(true);
+  expect(res.value).toEqual({
+    student: { id: "fake-id1", name: "abc", major: "CS" },
+    credential: {
+      Username: "abc123",
+      FullName: "abc",
+      Major: "CS",
+      role: "student",
+    },
+  });
 });
 
 test("get_student_by_id should return false even if id exists when logged as a different user", async () => {
@@ -720,16 +728,21 @@ test("get_student_by_id should return true if they existed & being an admin", as
       major: "CS",
     },
   ]);
-  repo.findById.mockReturnValueOnce([
-    {
-      _id: "fake-id1",
-      name: "abc",
-      major: "CS",
-    },
-  ]);
+  repo.findById.mockReturnValueOnce({
+    _id: "fake-id1",
+    name: "abc",
+    major: "CS",
+  });
+  service.findProfileById.mockReturnValueOnce(null);
   const test_user = { id: "fake-id", role: "admin" };
   const res = await get_student_by_id("fake-id1", test_user);
   expect(res.ok).toBe(true);
+  expect(res.value.student).toEqual({
+    id: "fake-id1",
+    name: "abc",
+    major: "CS",
+  });
+  expect(res.value.credential).toBe(null);
 });
 
 test("get_student_by_id should return false if they do not exist & being an admin", async () => {
