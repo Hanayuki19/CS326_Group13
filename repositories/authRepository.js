@@ -10,3 +10,10 @@ export const create = async (data) =>
 
 export const updateById = async (id, data) =>
   Credentials.findByIdAndUpdate(id, data, { new: true }).lean();
+
+export const removeById = async (id) => {
+  return await Credentials.findByIdAndDelete(id);
+};
+
+export const findProfileById = async (id) =>
+  Credentials.findById(id).select("Username FullName Major role").lean();

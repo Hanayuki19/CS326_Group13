@@ -6,5 +6,13 @@
     ><strong><%= entry.course %> (<%= entry.rating %>/5):</strong> <%=
     entry.comment %></span
   >
+  <%# Who wrote it. The text says so; colour is only extra. %>
+  <p class="mt-1 text-stone-600">
+    <% if (!entry.author) { %>Author not recorded<% } else if (locals.user &&
+    entry.authorId === locals.user.id) { %><strong class="text-maroon"
+      >Your review</strong
+    >
+    (<%= entry.author %>)<% } else { %>By <%= entry.author %><% } %>
+  </p>
 </li>
 <% if (locals.status) { %><%- include('status_oob', { status }) %><% } %>

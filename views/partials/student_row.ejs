@@ -5,26 +5,27 @@
   data-title="<%= entry.name %>"
   data-body="<%= entry.major %>"
 >
+  <%# On a profile page View would link to the page it is on. %>
+  <% if (!locals.onProfile) { %>
   <a
     class="text-sm font-medium text-maroon hover:underline"
     href="/students/student/<%= entry.id %>"
     aria-label="View <%= entry.name %>"
     >View</a
   >
+  <% } %>
   <span class="entry-display flex-1 text-sm"
     ><strong><%= entry.name %>:</strong> <%= entry.major %></span
   >
-<<<<<<< Updated upstream
-=======
 
   <!-- <% if (locals.onProfile && locals.credential) { %>
+
+  <% if (locals.onProfile && locals.credential) { %>
     <p>Username: <%= credential.Username %></p>
     <p>Full Name: <%= credential.FullName %></p>
     <p>Major: <%= credential.Major %></p>
-    <p>Role: <%= credential.role %></p>
-  <% } %> -->
+    <p>Role: <%= credential.role %></p> -->
 
->>>>>>> Stashed changes
   <%# data-focus-after: where focus.js sends focus once this button has been
       swapped out of the page. %>
   <button
@@ -39,6 +40,10 @@
   >
     Edit
   </button>
+  <%# Only shown where the server would accept it: admins, and never for
+      their own record. %>
+  <% if (locals.user && locals.user.role === "admin" && String(entry.id) !==
+  locals.user.id) { %>
   <button
     id="delete-<%= entry.id %>"
     class="delete-btn rounded border border-red-700 px-3 py-1 text-sm text-red-700 hover:bg-red-700 hover:text-white disabled:opacity-50"
@@ -50,5 +55,6 @@
   >
     Delete
   </button>
+  <% } %>
 </li>
 <% if (locals.status) { %><%- include('status_oob', { status }) %><% } %>

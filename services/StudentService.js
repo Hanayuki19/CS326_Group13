@@ -6,6 +6,7 @@ import {
   updateById,
   removeById,
 } from "../repositories/StudentRepository.js";
+import * as authRepository from "../repositories/authRepository.js";
 import { toStudentDto } from "../dtos/mainDto.js";
 
 const validateInput = ({ name, major }) => {
@@ -72,6 +73,16 @@ export const updateStudent = async (id, data, currUser) => {
     return Err({ status: 409, message: "Student already exists" });
   }
   const result2 = await updateById(id, data);
+  const change_FullName_in_credential = await authRepository.updateById(id, {
+    FullName: data.name,
+    Major: data.major,
+  });
+  if (!change_FullName_in_credential)
+    return Err({
+      status: 500,
+      message:
+        "Attempted changing the name in student's account, but failed! The credential with this id does not exist",
+    });
   return Ok(toStudentDto(result2));
 };
 
@@ -88,9 +99,18 @@ export const deleteStudent = async (id, currUser) => {
   if (!found) return Err({ status: 404, message: "Student not found" });
 
   //block admin from deleting their own account
-  if (currUser.id === String(found._id)) return Err({ status: 403, message: "Admin record cannot be deleted." });
+  if (currUser.id === String(found._id))
+    return Err({ status: 403, message: "Admin record cannot be deleted." });
 
   const result2 = await removeById(id);
+  const delete_matching_account_in_credential =
+    await authRepository.removeById(id);
+  if (!delete_matching_account_in_credential)
+    return Err({
+      status: 500,
+      message:
+        "Attempted changing the name in student's account, but failed! The credential with this id does not exist",
+    });
   return Ok(result2);
 };
 
@@ -100,5 +120,19 @@ export const get_student_by_id = async (id, currUser) => {
 
   const cur = await findById(id);
   if (!cur) return Err({ status: 404, message: "Student not found" });
-  return Ok(toStudentDto(cur));
+
+  // Student and Credentials share the same _id (see authService.register).
+  // A student seeded without an account has no credential: return null
+  // rather than failing, so the profile still renders.
+  const cred = await authRepository.findProfileById(id);
+  const credential = cred
+    ? {
+        Username: cred.Username,
+        FullName: cred.FullName,
+        Major: cred.Major,
+        role: cred.role,
+      }
+    : null;
+
+  return Ok({ student: toStudentDto(cur), credential });
 };

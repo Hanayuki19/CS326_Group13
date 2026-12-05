@@ -159,4 +159,19 @@ test("createReviews should works even with whitespace", async () => {
   expect(res_2.value).toEqual({ _id: "fake-id", course: "CS326", rating: 5, comment: "Ok." });
 });
 
+test("createReviews stores the logged-in user as the author", async () => {
+  const user = { id: "user-1", Username: "testuser", role: "student" };
+  const res = await createReview({ course: "cs326", rating: 3, comment: "ok" }, user);
+
+  expect(res.ok).toBe(true);
+  expect(res.value).toEqual({
+    _id: "fake-id",
+    course: "CS326",
+    rating: 3,
+    comment: "ok",
+    author: "testuser",
+    authorId: "user-1",
+  });
+});
+
 //end of createReviews test

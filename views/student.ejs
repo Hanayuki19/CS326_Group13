@@ -14,8 +14,34 @@
           tabindex="-1"
           aria-label="Profile"
         >
-          <%- include('partials/student_row', { entry: student }) %>
+          <%- include('partials/student_row', { entry: student, onProfile: true }) %>
         </ul>
+        <%# Account details from Credentials. Read-only, and kept outside
+            #entries so htmx edit/cancel swaps of the row leave it alone. %>
+        <section
+          class="mt-6 rounded border border-stone-200 bg-white p-4"
+          aria-labelledby="account-heading"
+        >
+          <h2 id="account-heading" class="mb-3 text-sm font-semibold">
+            Account
+          </h2>
+          <% if (credential) { %>
+          <dl class="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-2 text-sm">
+            <dt class="text-stone-600">Username</dt>
+            <dd><%= credential.Username %></dd>
+            <dt class="text-stone-600">Full name</dt>
+            <dd><%= credential.FullName %></dd>
+            <dt class="text-stone-600">Major</dt>
+            <dd><%= credential.Major %></dd>
+            <dt class="text-stone-600">Role</dt>
+            <dd><%= credential.role %></dd>
+          </dl>
+          <% } else { %>
+          <p class="text-sm text-stone-600">
+            No account is linked to this student.
+          </p>
+          <% } %>
+        </section>
       </main>
     </div>
   </body>

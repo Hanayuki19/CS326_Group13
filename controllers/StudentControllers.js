@@ -2,6 +2,11 @@ import * as mainService from "../services/StudentService.js";
 import { isValidId } from "../repositories/StudentRepository.js";
 import { join } from "path";
 
+// htmx sends the URL of the page that made the request. A row swapped back in
+// on a profile page must not grow a View link to that same page.
+const onProfilePage = (req) =>
+  /\/students\/student\//.test(req.get("HX-Current-URL") ?? "");
+
 export const students = async (req, res) => {
   const result = await mainService.get_student(req.user);
   if (!result.ok) {
@@ -20,7 +25,12 @@ export const student = async (req, res) => {
   if (!result.ok) {
     return res.status(result.error.status).send(result.error.message);
   }
-  res.render("student", { title: "Student", student: result.value });
+  const { student, credential } = result.value;
+  res.render("student", {
+    title: `${student.name}'s profile`,
+    student,
+    credential,
+  });
 };
 
 export const create = async (req, res) => {
@@ -46,6 +56,7 @@ export const update = async (req, res) => {
   res.render("partials/student_row", {
     entry: result.value,
     status: "Student saved.",
+    onProfile: onProfilePage(req),
   });
 };
 
@@ -59,7 +70,7 @@ export const editForm = async (req, res) => {
   if (!result.ok) {
     return res.status(result.error.status).send(result.error.message);
   }
-  res.render("partials/student_edit", { entry: result.value });
+  res.render("partials/student_edit", { entry: result.value.student });
 };
 
 // The plain row again. Cancel swaps it back in where the edit form was.
@@ -73,8 +84,9 @@ export const row = async (req, res) => {
     return res.status(result.error.status).send(result.error.message);
   }
   res.render("partials/student_row", {
-    entry: result.value,
+    entry: result.value.student,
     status: "Edit cancelled.",
+    onProfile: onProfilePage(req),
   });
 };
 
