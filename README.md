@@ -46,6 +46,9 @@ Clone the repository
 
 ## Creating .env and seed accounts (required before running the server)
 - The application will not run without this being set up
+- Things it will read are MONOGODB_URI, SESSION_SECRET, Admin_password, and Student_password (missing one of it and the application will not be allowed to run)
+- Missing MONGODB_URI and SESSION_SECRET will terminate the application right away
+- Admin_password, and Student_password, however, will attempts to run but then fails to seed to the database (resulting in error when starting seed)
 
 - To fill in our sample, first, create ".env" file with the directory "./CS326_Group13/.env".
 - Inside the file, add values for MONGODB_URI, SESSION_SECRET, Admin_password, Student_password. Check our .env.example file for more details.
