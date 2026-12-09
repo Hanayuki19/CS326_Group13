@@ -5,7 +5,6 @@ import bcrypt from "bcrypt";
 import { Member } from "./repositories/mainRepository.js";
 import Credentials from "./models/credentialModel.js";
 import { Student } from "./repositories/StudentRepository.js";
-// import { None } from "./result.js";
 
 const raw_members = await readFile("./member.json", "utf8");
 const members = JSON.parse(raw_members);
