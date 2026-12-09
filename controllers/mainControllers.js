@@ -1,5 +1,4 @@
 import * as mainService from "../services/mainService.js";
-import { join } from "path";
 import { create, deleteMember } from "../repositories/mainRepository.js";
 
 export const main = async (req, res) => {

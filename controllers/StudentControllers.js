@@ -1,6 +1,5 @@
 import * as mainService from "../services/StudentService.js";
 import { isValidId } from "../repositories/StudentRepository.js";
-import { join } from "path";
 
 // htmx sends the URL of the page that made the request. A row swapped back in
 // on a profile page must not grow a View link to that same page.
