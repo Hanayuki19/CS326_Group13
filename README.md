@@ -51,7 +51,7 @@ Clone the repository
 - Admin_password, and Student_password, however, will attempts to run but then fails to seed to the database (resulting in error when starting seed)
 
 - To fill in our sample, first, create ".env" file with the directory "./CS326_Group13/.env".
-- Inside the file, add values for MONGODB_URI, SESSION_SECRET, Admin_password, Student_password. Check our .env.example file for more details.
+- Inside the file, add values for MONGODB_URI, SESSION_SECRET, Admin_password, Student_password. Check our .env.example file to understand how to customize it.
 - The application requires all four values to be setup to use it, missing at least one of those will not allow the application to run.
 - MONGODB_URI: environment variable about MongoDB connection string
 - SESSION_SECRET: express-session secret to cryptographically sign the session ID
