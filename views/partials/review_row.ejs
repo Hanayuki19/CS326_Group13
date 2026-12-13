@@ -1,6 +1,10 @@
+<% const reviewId = entry.id ?? entry._id; %> <% const canEdit =
+Boolean(locals.user && entry.authorId === locals.user.id); %> <% const canDelete
+= canEdit || Boolean(locals.user && locals.user.role === "admin"); %>
 <li
+  id="review-<%= reviewId %>"
   class="rounded border border-stone-200 bg-white p-3 text-sm"
-  data-id="<%= entry.id %>"
+  data-id="<%= reviewId %>"
 >
   <span class="entry-display"
     ><strong><%= entry.course %> (<%= entry.rating %>/5):</strong> <%=
@@ -14,5 +18,35 @@
     >
     (<%= entry.author %>)<% } else { %>By <%= entry.author %><% } %>
   </p>
+  <% if (canEdit || canDelete) { %>
+  <div class="mt-2 flex gap-2">
+    <% if (canEdit) { %>
+    <button
+      id="edit-review-<%= reviewId %>"
+      class="edit-btn rounded border border-maroon px-3 py-1 text-sm text-maroon hover:bg-maroon hover:text-white disabled:opacity-50"
+      type="button"
+      aria-label="Edit review for <%= entry.course %>"
+      hx-get="/reviews/<%= reviewId %>/edit"
+      hx-target="closest li"
+      hx-swap="outerHTML"
+      data-focus-after="edit-review-course-<%= reviewId %>"
+    >
+      Edit
+    </button>
+    <% } %> <% if (canDelete) { %>
+    <button
+      id="delete-review-<%= reviewId %>"
+      class="delete-btn rounded border border-red-700 px-3 py-1 text-sm text-red-700 hover:bg-red-700 hover:text-white disabled:opacity-50"
+      type="button"
+      aria-label="Delete review for <%= entry.course %>"
+      hx-delete="/reviews/<%= reviewId %>"
+      hx-target="closest li"
+      hx-swap="outerHTML"
+    >
+      Delete
+    </button>
+    <% } %>
+  </div>
+  <% } %>
 </li>
 <% if (locals.status) { %><%- include('status_oob', { status }) %><% } %>

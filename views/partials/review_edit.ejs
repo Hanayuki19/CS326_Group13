@@ -1,0 +1,71 @@
+<% const reviewId = entry.id ?? entry._id; %>
+<li
+  id="review-<%= reviewId %>"
+  class="rounded border border-stone-200 bg-white p-3"
+  data-id="<%= reviewId %>"
+>
+  <form
+    class="edit-form flex flex-col gap-2 sm:flex-row sm:items-center"
+    hx-put="/reviews/<%= reviewId %>"
+    hx-target="closest li"
+    hx-swap="outerHTML"
+  >
+    <label class="sr-only" for="edit-review-course-<%= reviewId %>"
+      >Course code for <%= entry.course %> review</label
+    >
+    <input
+      id="edit-review-course-<%= reviewId %>"
+      class="rounded border border-stone-300 bg-white px-3 py-2 text-sm focus:border-maroon focus:ring-2 focus:ring-maroon/30 focus:outline-none sm:flex-1"
+      type="text"
+      name="course"
+      value="<%= entry.course %>"
+      data-focus-after="edit-review-<%= reviewId %>"
+      autofocus
+    />
+    <label class="sr-only" for="edit-review-rating-<%= reviewId %>"
+      >Workload rating, 1 to 5, for <%= entry.course %> review</label
+    >
+    <input
+      id="edit-review-rating-<%= reviewId %>"
+      class="rounded border border-stone-300 bg-white px-3 py-2 text-sm focus:border-maroon focus:ring-2 focus:ring-maroon/30 focus:outline-none sm:w-36"
+      type="number"
+      name="rating"
+      min="1"
+      max="5"
+      value="<%= entry.rating %>"
+      data-focus-after="edit-review-<%= reviewId %>"
+    />
+    <label class="sr-only" for="edit-review-comment-<%= reviewId %>"
+      >Comment for <%= entry.course %> review</label
+    >
+    <input
+      id="edit-review-comment-<%= reviewId %>"
+      class="rounded border border-stone-300 bg-white px-3 py-2 text-sm focus:border-maroon focus:ring-2 focus:ring-maroon/30 focus:outline-none sm:flex-1"
+      type="text"
+      name="comment"
+      value="<%= entry.comment %>"
+      data-focus-after="edit-review-<%= reviewId %>"
+    />
+    <button
+      id="save-review-<%= reviewId %>"
+      class="rounded bg-maroon px-4 py-2 text-sm font-semibold text-white hover:bg-maroon-dark disabled:opacity-50"
+      type="submit"
+      aria-label="Save review for <%= entry.course %>"
+      data-focus-after="edit-review-<%= reviewId %>"
+    >
+      Save
+    </button>
+    <button
+      id="cancel-review-<%= reviewId %>"
+      class="cancel-btn rounded bg-stone-600 px-4 py-2 text-sm font-semibold text-white hover:bg-stone-700 disabled:opacity-50"
+      type="button"
+      aria-label="Cancel editing review for <%= entry.course %>"
+      hx-get="/reviews/<%= reviewId %>/row"
+      hx-target="closest li"
+      hx-swap="outerHTML"
+      data-focus-after="edit-review-<%= reviewId %>"
+    >
+      Cancel
+    </button>
+  </form>
+</li>
