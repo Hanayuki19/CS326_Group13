@@ -3,6 +3,9 @@ import { afterEach, expect, jest, test } from "@jest/globals";
 jest.unstable_mockModule("../repositories/ReviewRepository.js", () => ({
   getAll: jest.fn(() => []),
   save: jest.fn((data) => ({ _id: "fake-id", ...data })),
+  findById: jest.fn(),
+  updateById: jest.fn(),
+  deleteById: jest.fn(),
 }));
 
 const repo = await import("../repositories/ReviewRepository.js");
