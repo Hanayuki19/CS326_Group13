@@ -12,7 +12,7 @@
           class="mb-2 flex flex-col gap-2 sm:flex-row"
           hx-post="/reviews"
           hx-target="#entries"
-          hx-swap="beforeend"
+          hx-swap="afterbegin"
           hx-on::after-request="if(event.detail.successful) this.reset()"
         >
           <label class="sr-only" for="review-course">Course code</label>
@@ -23,7 +23,9 @@
             name="course"
             placeholder="Course (e.g. CS326)"
           />
-          <label class="sr-only" for="review-rating">Workload rating, 1 to 5</label>
+          <label class="sr-only" for="review-rating"
+            >Workload rating, 1 to 5</label
+          >
           <input
             id="review-rating"
             class="rounded border border-stone-300 bg-white px-3 py-2 text-sm focus:border-maroon focus:ring-2 focus:ring-maroon/30 focus:outline-none sm:w-36"
