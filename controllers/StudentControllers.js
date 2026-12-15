@@ -33,7 +33,7 @@ export const student = async (req, res) => {
 };
 
 export const create = async (req, res) => {
-  const result = await mainService.createStudent(req.body);
+  const result = await mainService.createStudentAsAdmin(req.body, req.user);
   if (!result.ok) {
     return res.status(result.error.status).send(result.error.message);
   }

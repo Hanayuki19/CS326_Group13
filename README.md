@@ -70,7 +70,7 @@ Student_password = "1234"
 
 - Then, "npm run seed" to insert our sample of accounts
 - Here are two accounts with different roles.
-- To login as a student, we have "Username: remi, Password: 1234"
+- To login as a student, we have "Username: Remi, Password: 1234" (usernames are case-sensitive)
 - To login as an admin, we have "Username: Administrator, Password: 1234"
 
 ## Running the Server
@@ -87,7 +87,7 @@ Open your browser and go to "http://localhost:3000/health"
 ## Running Jest test
 
 - "npm test" (start the test)
-- You should see 4 different tests and 45 test cases with all "passed" status
+- You should see 4 different tests and 47 test cases with all "passed" status
 
 ## System Diagram
 
