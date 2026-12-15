@@ -54,6 +54,15 @@ export const createStudent = async (data) => {
   return Ok(toStudentDto(result2));
 };
 
+// POST /students/:id. Registration calls createStudent directly; this route
+// is only for admins adding a student from the Students page.
+export const createStudentAsAdmin = async (data, currUser) => {
+  if (!currUser || currUser.role !== "admin") {
+    return Err({ status: 403, message: "Only admins can add students." });
+  }
+  return createStudent(data);
+};
+
 export const updateStudent = async (id, data, currUser) => {
   const found = await findById(id);
   if (!found) return Err({ status: 404, message: "Student ID not found" });

@@ -19,6 +19,7 @@ const service = await import("../repositories/authRepository.js");
 const {
   get_student,
   createStudent,
+  createStudentAsAdmin,
   updateStudent,
   deleteStudent,
   get_student_by_id,
@@ -761,3 +762,30 @@ test("get_student_by_id should return false if they do not exist & being an admi
 });
 
 //end of get_student_by_id test
+
+//start of createStudentAsAdmin test
+test("createStudentAsAdmin should reject students and logged-out users", async () => {
+  repo.create.mockClear();
+  const data = { name: "New Student", major: "CS" };
+  const as_student = await createStudentAsAdmin(data, {
+    id: "abc",
+    role: "student",
+  });
+  const logged_out = await createStudentAsAdmin(data, undefined);
+
+  expect(as_student.ok).toBe(false);
+  expect(as_student.error.status).toBe(403);
+  expect(logged_out.ok).toBe(false);
+  expect(logged_out.error.status).toBe(403);
+  expect(repo.create).not.toHaveBeenCalled();
+});
+
+test("createStudentAsAdmin should create the student for an admin", async () => {
+  const result = await createStudentAsAdmin(
+    { name: "New Student", major: "CS" },
+    { id: "abc", role: "admin" }
+  );
+
+  expect(result.ok).toBe(true);
+  expect(result.value.name).toBe("New Student");
+});
